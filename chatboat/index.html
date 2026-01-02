@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a cleaner look */
+        #chat-window::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-window::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        #chat-window::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+        }
+        #chat-window::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<div class="root"></div>
+<body class="bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600">
+  <script type="module" src="/src/main.jsx"></script>
+
+    <div class="flex flex-col h-screen items-center justify-center p-4">
+        <!-- Chatbot Container -->
+        <div class="w-full max-w-2xl h-full md:h-[90vh] bg-white/20 backdrop-blur-lg rounded-2xl shadow-2xl flex flex-col">
+            
+            <!-- Header -->
+            <div class="p-6 border-b border-white/20">
+                <div class="flex items-center space-x-4">
+                    <!-- Brain Icon -->
+                    <div class="bg-white/30 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/>
+                            <path d="M12 11.5c-1.127 0-2.5-1.031-2.5-2.5s1.19-2.5 2.5-2.5 2.5 1.127 2.5 2.5-1.373 2.5-2.5 2.5zM12 7c-.827 0-1.5 1.122-1.5 2s.673 2 1.5 2 1.5-1.122 1.5-2-.673-2-1.5-2z"/>
+                            <path d="M16 14H8c-1.103 0-2 .897-2 2v1c0 .553.447 1 1 1h10c.553 0 1-.447 1-1v-1c0-1.103-.897-2-2-2zm-8 2h8v1H8v-1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white" style="color: rgb(1, 21, 21);">Mental Health Chatbot</h1>
+                        <p class="text-white/80 text-sm">Talk to me about how you're feeling, and I'll try to understand and help.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div id="chat-window" class="flex-1 p-6 overflow-y-auto space-y-4">
+                <!-- Bot's initial message -->
+                <div class="flex justify-start">
+                    <div class="max-w-xs lg:max-w-md bg-white/30 text-white p-4 rounded-lg rounded-bl-none">
+                        <p>Hello! I'm here to listen. How are you feeling today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 border-t border-white/20">
+                <form id="chat-form" class="flex items-center space-x-4">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." autocomplete="off"
+                           class="flex-1 w-full px-4 py-3 bg-white/20 text-white placeholder-white/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition duration-300">
+                    <button type="submit" class="bg-white/30 text-white p-3 rounded-full hover:bg-white/40 transition duration-300 focus:outline-none focus:ring-2 focus:ring-white/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.428A1 1 0 0010 16h.008a1 1 0 00.724-.308l5-5a1 1 0 000-1.414l-5-5a1 1 0 00-.832-.236z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get references to the DOM elements
+        const chatWindow = document.getElementById('chat-window');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        // --- Chatbot Logic ---
+
+        /**
+         * Generates a response from the chatbot based on user input.
+         * This uses simple keyword matching.
+         * @param {string} userInput - The text entered by the user.
+         * @returns {string} The chatbot's response.
+         */
+        function generateBotResponse(userInput) {
+            const text = userInput.toLowerCase();
+
+            // Rule-based responses based on keywords
+            if (text.includes('sleep') || text.includes('restless') || text.includes('tired')) {
+                return "It sounds like you're having trouble with sleep. Quality rest is so important for our minds. Have you tried creating a calming bedtime routine?";
+            }
+            if (text.includes('anxious') || text.includes('worried') || text.includes('scared') || text.includes('panic')) {
+                return "I hear that you're feeling anxious. Please know that this feeling is valid. Let's try a simple grounding exercise: name three things you can see around you right now. It can help bring you back to the present moment.";
+            }
+            if (text.includes('sad') || text.includes('cry') || text.includes('down') || text.includes('depressed')) {
+                return "It's okay to feel sad. Your feelings are important. I'm here to listen without judgment. Sometimes just talking about what's weighing on you can be a small step forward.";
+            }
+            if (text.includes('lonely') || text.includes('alone')) {
+                return "Feeling lonely can be incredibly tough. Please remember you're not alone in feeling this way, and you've reached out, which is a brave step. I'm here to keep you company.";
+            }
+            if (text.includes('stress') || text.includes('overwhelmed')) {
+                return "It sounds like you have a lot on your plate right now. When things feel overwhelming, it's important to be kind to yourself. Is there one small thing you could do for yourself today, just for a few minutes?";
+            }
+             if (text.includes('hello') || text.includes('hi') || text.includes('hey')) {
+                return "Hello there! Thanks for reaching out. How are things with you today?";
+            }
+            if (text.includes('thank you') || text.includes('thanks')) {
+                return "You're very welcome. I'm always here if you need to talk.";
+            }
+            if (text.includes('who are you') || text.includes('what are you')) {
+                return "I'm a friendly chatbot designed to offer a safe space for you to express your feelings and provide supportive resources.";
+            }
+
+            // Default responses for variety
+            const defaultResponses = [
+                "Thank you for sharing that with me. Could you tell me a little more about it?",
+                "I see. That sounds challenging. I'm here to listen if you'd like to talk more.",
+                "I'm listening. It takes courage to share your feelings.",
+                "That's a lot to process. Remember to be gentle with yourself."
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        /**
+         * Appends a message to the chat window.
+         * @param {string} message - The text of the message.
+         * @param {string} sender - Who sent the message ('user' or 'bot').
+         */
+        function addMessage(message, sender) {
+            const messageWrapper = document.createElement('div');
+            const messageBubble = document.createElement('div');
+            
+            // Style based on the sender
+            if (sender === 'user') {
+                messageWrapper.className = 'flex justify-end';
+                messageBubble.className = 'max-w-xs lg:max-w-md bg-indigo-500 text-white p-4 rounded-lg rounded-br-none';
+            } else {
+                messageWrapper.className = 'flex justify-start';
+                messageBubble.className = 'max-w-xs lg:max-w-md bg-white/30 text-white p-4 rounded-lg rounded-bl-none';
+            }
+
+            messageBubble.innerHTML = `<p>${message}</p>`;
+            messageWrapper.appendChild(messageBubble);
+            chatWindow.appendChild(messageWrapper);
+
+            // Scroll to the latest message
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        // --- Event Listener for the form submission ---
+        chatForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent page reload
+
+            const userInput = chatInput.value.trim();
+            if (userInput === '') {
+                return; // Don't send empty messages
+            }
+
+            // Add user's message to the chat window
+            addMessage(userInput, 'user');
+            chatInput.value = ''; // Clear the input field
+
+            // Simulate bot thinking and generate a response
+            setTimeout(() => {
+                const botResponse = generateBotResponse(userInput);
+                addMessage(botResponse, 'bot');
+            }, 1000 + Math.random() * 500); // Wait for 1-1.5 seconds
+        });
+    </script>
+
+</body>
+</html>
